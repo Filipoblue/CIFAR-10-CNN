@@ -28,7 +28,7 @@ Key takeaways from the plots:
 - Baseline CNN starts overfitting around epoch 6–7.
 - CNN + Aug does not overfit across all 35 epochs, though it learns more slowly.
 - ResNet18 starts at epoch 0 with higher accuracy than CNN + Aug reaches after 35 epochs.
-- ResNet18 struggles most with `dog` and `cat` classes — it frequently misclassifies dogs as cats, and tends to fall back on `cat` when uncertain about other small animals.
+- ResNet18 struggles most with the `cat` class (74.0% accuracy), frequently misclassifying cats as dogs (167 times, compared to only 45 dogs misclassified as cats). Other notable confusions include `automobile` predicted as `truck` (50) and `bird` confused with `airplane` (39) or `frog` (36).
 
 ## How to Run
 
