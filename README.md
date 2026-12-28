@@ -11,6 +11,11 @@ The baseline CNN starts to overfit quickly. Adding data augmentation allows the 
 | CNN + Aug | 35 | `83.24%` | `82.05%` | `0.5435` |
 | Fine-tuned ResNet18 | 15 | `93.10%` | `91.57%` | `0.3048` |
 
+## Model Architectures
+
+* **Custom CNN (~620k parameters):** 3 convolutional blocks (`Conv2d` → `BatchNorm` → `ReLU` → `MaxPool`) followed by a classifier head with `Dropout` and fully connected layers. *(Dopasuj dokładnie do tego, co masz w kodzie!)*
+* **ResNet18 (~11.2M parameters):** Pre-trained on ImageNet, adapted for 32×32 inputs by replacing `conv1` (3×3 kernel, stride 1), removing the initial `maxpool`, and replacing the final `fc` layer for 10 classes.
+
 ## Design Choices & Trade-offs
 
 1. **Keeping native 32×32 resolution for ResNet18**
@@ -29,6 +34,9 @@ Key takeaways from the plots:
 - CNN + Aug does not overfit across all 35 epochs, though it learns more slowly.
 - ResNet18 starts at epoch 0 with higher accuracy than CNN + Aug reaches after 35 epochs.
 - ResNet18 struggles most with the `cat` class (74.0% accuracy), frequently misclassifying cats as dogs (167 times, compared to only 45 dogs misclassified as cats). Other notable confusions include `automobile` predicted as `truck` (50) and `bird` confused with `airplane` (39) or `frog` (36).
+
+## Tech Stack
+Python · PyTorch · torchvision · matplotlib · scikit-learn · uv
 
 ## How to Run
 
